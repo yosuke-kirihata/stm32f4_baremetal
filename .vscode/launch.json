@@ -6,8 +6,8 @@
     "configurations": [
         {
             "name": "Cortex Debug",
-            "cwd": "${workspaceRoot}",
-            "executable": "./rom.elf",
+            "cwd": "${workspaceFolder}",
+            "executable": "./target/thumbv7em-none-eabihf/debug/stm32f4_baremetal",
             "request": "launch",
             "type": "cortex-debug",
             "servertype": "openocd",
@@ -15,7 +15,26 @@
                 "interface/stlink-v2-1.cfg",
                 "target/stm32f4x.cfg"
             ],
-            "preLaunchTask": "build"
+            "preLaunchTask": "build",
+            "device": "STM32F401RE",
+            "svdFile": "${workspaceFolder}/STM32F401.svd",
+            "runToEntryPoint": "main"
+        },
+        {
+            "name": "Cortex Debug (Release)",
+            "cwd": "${workspaceFolder}",
+            "executable": "./target/thumbv7em-none-eabihf/release/stm32f4_baremetal",
+            "request": "launch",
+            "type": "cortex-debug",
+            "servertype": "openocd",
+            "configFiles": [
+                "interface/stlink-v2-1.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "preLaunchTask": "build-release",
+            "device": "STM32F401RE",
+            "svdFile": "${workspaceFolder}/STM32F401.svd",
+            "runToEntryPoint": "main"
         }
     ]
 }

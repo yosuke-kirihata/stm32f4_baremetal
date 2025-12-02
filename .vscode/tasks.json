@@ -6,8 +6,8 @@
         {
             "type": "shell",
             "label": "build",
-            "command": "make",
-            "problemMatcher": [],
+            "command": "cargo build",
+            "problemMatcher": ["$rustc"],
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -15,15 +15,22 @@
         },
         {
             "type": "shell",
+            "label": "build-release",
+            "command": "cargo build --release",
+            "problemMatcher": ["$rustc"],
+            "group": "build"
+        },
+        {
+            "type": "shell",
             "label": "clean",
-            "command": "make clean",
+            "command": "cargo clean",
             "problemMatcher": [],
             "group": "none"
         },
         {
             "type": "shell",
             "label": "flash",
-            "command": "openocd -f ./openocd.cfg -c \"rom.elf\"",
+            "command": "cargo run --release",
             "problemMatcher": [],
             "group": "none"
         }

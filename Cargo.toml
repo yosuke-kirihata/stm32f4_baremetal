@@ -1,0 +1,21 @@
+[package]
+name = "stm32f4_baremetal"
+version = "0.1.0"
+edition = "2021"
+authors = [""]
+
+[dependencies]
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7"
+rtt-target = "0.5"
+panic-rtt-target = { version = "0.1", features = ["cortex-m"] }
+
+[profile.dev]
+opt-level = 0
+debug = true
+lto = false
+
+[profile.release]
+opt-level = "s"
+debug = false
+lto = true

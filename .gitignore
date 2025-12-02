@@ -1,3 +1,2 @@
-*.o
-*.bin
-*.elf
+# ビルド成果物 (Rust)
+/target/
